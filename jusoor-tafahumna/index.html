@@ -518,7 +518,7 @@ function buildIntro(){
   b.append(
     h("div",{class:"hero rise"},img("hero","جسر خزامي تقف عليه فتاتان تتبادلان الحديث")),
     h("h1",{id:"hIntro",class:"rise d2"},"نتواصل بلطف… ونفهم بعضنا"),
-    h("p",{class:"rise d2"},"مبادرة «كلنا نقدر» — معهد الرياض النموذجي المتوسط"),
+    h("p",{class:"rise d2"},"تجربة «كلنا نقدر» — معهد الرياض النموذجي المتوسط"),
     hello,
     h("div",{class:"row rise d3",style:"justify-content:center"},
       h("button",{class:"btn gold",id:"startBtn",onclick:()=>go("sMap")},"ابدئي الرحلة")),
@@ -856,7 +856,7 @@ function printBraille(name){
   if(!name.trim()){toast("اكتبي اسمك أولًا.");return}
   const r=parseName(name,"braille",true);const p=$("#printBraille");p.textContent="";
   p.append(h("h2",{style:"text-align:center"},"بطاقة اسمي بحروف برايل"),h("p",{style:"text-align:center"},"نموذج بصري؛ الطباعة العادية لا تنتج نقاطًا بارزة."),...brailleCardNodes(r,true),
-    h("p",{style:"text-align:center;margin-top:8mm"},"مبادرة «كلنا نقدر» — معهد الرياض النموذجي المتوسط"));
+    h("p",{style:"text-align:center;margin-top:8mm"},"تجربة «كلنا نقدر» — معهد الرياض النموذجي المتوسط"));
   document.body.classList.add("pb");setTimeout(()=>window.print(),50);
 }
 window.addEventListener("afterprint",()=>document.body.classList.remove("pb","pc"));
@@ -974,14 +974,14 @@ function nextStepBox(src){
     const ex=steps.find(x=>x.t===t);
     if(ex){if(send)ex.p=true}else steps.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2),t,src,p:!!send});
     sv();renderList();ta.value="";cnt.textContent="";
-    err.append(h("div",{class:"fb ok",role:"status"},send?"حُفظت خطوتكِ وأُرسلت لتُراجعها المعلمة قبل ظهورها في جدارية المبادرة.":"حُفظت خطوتكِ ضمن إنجازكِ. أحسنتِ!"));
+    err.append(h("div",{class:"fb ok",role:"status"},send?"حُفظت خطوتكِ وأُرسلت لتُراجعها المعلمة قبل ظهورها في جدارية التجربة.":"حُفظت خطوتكِ ضمن إنجازكِ. أحسنتِ!"));
     toast(PHRASES[3]);
   }
   renderList();
   return h("div",{class:"card",style:"margin-top:14px"},h("div",{class:"row"},img("ic-bag","",""),h("h3",{style:"margin:0"},"وش خطوتكِ القادمة؟")),
     h("p",null,"اختاري تصرّفًا ستطبّقينه، أو اكتبي اقتراحًا قصيرًا."),
     h("div",{class:"choices",role:"radiogroup","aria-label":"الخطوات المقترحة"},opts),ta,cnt,
-    h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn",onclick:()=>add(false)},"احفظي الخطوة في إنجازي"),h("button",{class:"btn gold",onclick:()=>add(true)},"أرسليها إلى جدارية المبادرة")),
+    h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn",onclick:()=>add(false)},"احفظي الخطوة في إنجازي"),h("button",{class:"btn gold",onclick:()=>add(true)},"أرسليها إلى جدارية التجربة")),
     h("p",{class:"count"},"تُرسل الخطوة للمراجعة أولًا، ولا تظهر في الجدارية إلا بعد موافقة المعلمة. الخطوات محفوظة على هذا المتصفح."),
     err,list);
 }
@@ -1402,7 +1402,7 @@ function buildCert(){
       h("div",{class:"row",role:"group","aria-label":"طريقة كتابة الاسم"},mb),
       h("button",{class:"btn gold",id:"certSave",type:"button",onclick:()=>saveCertImage(inp.value,mode)},"حفظ كصورة"),
       h("button",{class:"btn",id:"certPrint",onclick:()=>{document.body.classList.add("pc");setTimeout(()=>window.print(),50)}},"طباعة / حفظ PDF")),
-    h("div",{class:"certbox"},img("cert","شهادة إنجاز مبادرة كلنا نقدر، مزينة بالأقحوان والخزامى"),nm),
+    h("div",{class:"certbox"},img("cert","شهادة إنجاز تجربة كلنا نقدر، مزينة بالأقحوان والخزامى"),nm),
     h("p",{class:"count noprint"},"الاسم اختياري، ويمكن كتابته عاديًا أو بالبرايل أو بلغة الإشارة. لا يُحفظ ولا يُرسل لأي جهة."));
   window.certRender=render;
 }
