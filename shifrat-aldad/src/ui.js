@@ -147,7 +147,7 @@ export class UI {
     const words = txt.split(' '); let line = '', y = 1030; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 520) { g.fillText(line, W / 2, y); y += 56; line = w; } else line = t; } g.fillText(line, W / 2, y);
     keys.forEach((k, i) => { if (k) g.drawImage(k, W / 2 + (i - 1.5) * 90 - 26, 1105, 52, 105); });
     let d = ''; try { d = new Date().toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { }
-    g.fillStyle = '#8b5fbf'; g.font = `700 34px ${sans}`; g.textAlign = 'right'; g.fillText(d, W - 150, H - 120); g.textAlign = 'left'; g.fillText('رحلة شفرة الضاد', 150, H - 120);
+    g.fillStyle = '#8b5fbf'; g.font = `700 34px ${sans}`; g.textAlign = 'right'; g.fillText(d, W - 150, H - 120); g.textAlign = 'left'; g.fillText('رحلة شفرة الضاد', 150, H - 120); g.textAlign = 'center'; g.fillText('إعداد الطالبة: ديم الحذيفي', W / 2, H - 120); g.textAlign = 'left';
     return c.toDataURL('image/png');
   }
   showCertificate(url) { $('certImg').src = url; $('certDl').href = url; this.show(this.el.cert); }

@@ -142,3 +142,5 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-height:520px){.ch-card{padding:12px 14px}.ch-head img{height:60px;margin-top:-24px}.ch-big{padding:6px;margin-bottom:8px}.opt{min-height:46px;padding:8px}#progBox{width:150px}#mini{width:96px;height:96px}#joy{width:112px;height:112px}#actBtn{width:82px;height:82px}.title-card h1{font-size:56px}#dialog img{height:90px}}
 @media (max-width:640px){#objective{top:calc(max(10px,var(--sat)) + 150px);max-width:92vw}#progBox{width:140px}#keysBox .k{width:24px}#keysBox .k img{height:36px}#lettersTray{top:calc(max(10px,var(--sat)) + 205px)}}
+
+.credit{margin-top:6px;color:var(--purD);font-weight:800;font-size:16px;letter-spacing:.2px}
