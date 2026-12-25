@@ -1,5 +1,9 @@
 const webpush=require('web-push');const db=require('./_db');
-const KINDS={morning:'☀ حان وقت أذكار الصباح',evening:'☾ حان وقت أذكار المساء'};
+const MSG={
+morning:['☀ صباحكِ طمأنينة.. ابدئي يومكِ بذكر الله','🤍 دقائق مع الذكر تُنير يومكِ كله','☀ يومٌ جديد.. افتتحيه بـ «سبحان الله وبحمده»','🌿 قلبكِ يشتاق لذكر ربّه.. حان وقت أذكار الصباح','✨ بسم الله نبدأ.. وفي حفظه نمضي','☀ لا تتركي صباحكِ بلا ذكر، فهو حصنكِ بإذن الله','🤍 ﴿ألا بذكر الله تطمئن القلوب﴾'],
+evening:['☾ ختمتِ يومكِ.. اختميه بذكرٍ يطمئن قلبكِ','🌙 مساؤكِ سكينة.. حان وقت أذكار المساء','✨ كما بدأتِ يومكِ بالذكر، اختميه به','🤍 دقائق قليلة تُهدّئ قلبكِ بعد يومٍ طويل','☾ «اللهم بك أمسينا».. ردّدي أذكار المساء','🌙 أودعي يومكِ عند الله بالذكر والدعاء','🤍 ﴿ألا بذكر الله تطمئن القلوب﴾']};
+const KINDS={morning:1,evening:1};
+const pick=(k,day)=>{const a=MSG[k];return a[Math.floor(Date.parse(day)/86400000)%a.length]};
 const WINDOW=20;
 function local(tz){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{day:p.year+'-'+p.month+'-'+p.day,min:(+p.hour%24)*60+ +p.minute};}
 module.exports=async(req,res)=>{
@@ -13,7 +17,7 @@ module.exports=async(req,res)=>{
    const t=r.times&&r.times[k];if(!t||last[k]===day)continue;
    const [h,m]=t.split(':').map(Number);const at=h*60+m;
    if(min>=at&&min<at+WINDOW){
-    try{await webpush.sendNotification(r.sub,JSON.stringify({title:'وِرد',body:KINDS[k]+' — ابدئي وِردكِ الآن',url:'/'}),{TTL:3600,urgency:'high'});last[k]=day;changed=true;sent++;}
+    try{await webpush.sendNotification(r.sub,JSON.stringify({title:'وِرد 🤍',body:pick(k,day),url:'/'}),{TTL:3600,urgency:'high'});last[k]=day;changed=true;sent++;}
     catch(e){if(e.statusCode===404||e.statusCode===410){await db.drop(r.endpoint);removed++;return;}}
    }
   }
