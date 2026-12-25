@@ -14,7 +14,7 @@ module.exports=async(req,res)=>{
    const [h,m]=t.split(':').map(Number);const at=h*60+m;
    if(min>=at&&min<at+WINDOW){
     try{await webpush.sendNotification(r.sub,JSON.stringify({title:'وِرد',body:KINDS[k]+' — ابدئي وِردكِ الآن',url:'/'}),{TTL:3600,urgency:'high'});last[k]=day;changed=true;sent++;}
-    catch(e){if(e.statusCode===404||e.statusCode===410){await db.remove(r.endpoint);removed++;return;}}
+    catch(e){if(e.statusCode===404||e.statusCode===410){await db.drop(r.endpoint);removed++;return;}}
    }
   }
   if(changed)await db.setSent(r.endpoint,last);

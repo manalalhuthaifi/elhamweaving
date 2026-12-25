@@ -1,6 +1,7 @@
-const base=()=>process.env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/push_subs';
-const hdr=()=>({apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+process.env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json'});
-exports.upsert=async row=>{const r=await fetch(base()+'?on_conflict=endpoint',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw new Error('db '+r.status);};
-exports.remove=async endpoint=>{await fetch(base()+'?endpoint=eq.'+encodeURIComponent(endpoint),{method:'DELETE',headers:hdr()});};
-exports.all=async()=>{const r=await fetch(base()+'?select=*&limit=5000',{headers:hdr()});if(!r.ok)throw new Error('db '+r.status);return r.json();};
-exports.setSent=async(endpoint,last_sent)=>{await fetch(base()+'?endpoint=eq.'+encodeURIComponent(endpoint),{method:'PATCH',headers:hdr(),body:JSON.stringify({last_sent})});};
+const rpc=async(fn,args)=>{const k=process.env.SUPABASE_ANON_KEY;const r=await fetch(process.env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(fn+' '+r.status);const t=await r.text();return t?JSON.parse(t):null;};
+const S=()=>process.env.CRON_SECRET;
+exports.upsert=row=>rpc('upsert_sub',{p_endpoint:row.endpoint,p_sub:row.sub,p_times:row.times,p_tz:row.tz});
+exports.remove=endpoint=>rpc('remove_sub',{p_endpoint:endpoint});
+exports.all=()=>rpc('all_subs',{p_secret:S()});
+exports.setSent=(endpoint,last)=>rpc('set_sent',{p_secret:S(),p_endpoint:endpoint,p_last:last});
+exports.drop=endpoint=>rpc('drop_sub',{p_secret:S(),p_endpoint:endpoint});
