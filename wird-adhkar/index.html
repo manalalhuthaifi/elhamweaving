@@ -50,7 +50,45 @@ header{background:#ffffffe6;border-bottom:3px solid transparent;border-image:lin
 .dark{--bg:#2a1f47;--surface:#3a2c5e;--ink:#fff4fb;--muted:#e0d2f5;--line:#5b4a85;--accent:#ffd23f;--soft:#4b3a78;--gold:#ffd23f}
 .dark body,body.dark{background:linear-gradient(180deg,#2a1f47,#3b2160 60%,#1f3a5f) fixed}
 .dark header{background:#3a2c5eee}.dark .brand strong{color:#ffd1e8}.dark .card{background:#3a2c5e;border-color:#5b4a85}.dark .card.done{background:#2e4a5a}.dark .counter{color:#2a1f47;background:linear-gradient(135deg,#ffd23f,#ff9f1c)}.dark .smallbtn{background:#4b3a78;color:#ffd1e8}.dark .panel{background:linear-gradient(100deg,#3b6b63,#6b5a2e,#7a3b5e)}
-</style></head><body><header><div class="inner"><div class="brand"><div class="brandmark" aria-hidden="true">❋</div><div><strong>وِرد</strong><small>أذكاري اليومية</small></div></div><div class="tools"><button class="tool" id="smaller" title="تصغير الخط" aria-label="تصغير الخط">أ−</button><button class="tool" id="larger" title="تكبير الخط" aria-label="تكبير الخط">أ+</button><button class="tool" id="theme" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">◐</button></div></div></header><main class="main"><section class="hero"><div class="hero-copy"><h1>ذِكرٌ يرافقكِ كل يوم</h1><p class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p><span class="ref">الرعد: ٢٨</span></div></section><div class="sectionhead"><h2>اختاري وِردكِ</h2><input class="search" id="search" placeholder="ابحثي عن ذكر أو دعاء..." type="search" aria-label="البحث عن ذكر"></div><nav class="categories" id="cats" aria-label="أقسام الأذكار"></nav><div class="panel" id="panel"><div><strong id="title"></strong><small id="summary"></small></div><div><div class="progress" role="progressbar" aria-label="التقدم" id="progress"><i id="bar"></i></div><button class="linkbtn" id="reset">إعادة العدّاد</button></div></div><section class="cards" id="cards" aria-live="polite"></section><footer class="footer">تاج الذِّكر · وِرد<br><a href="https://binbaz.org.sa/fatwas/23415/" target="_blank" rel="noopener">مرجع أذكار الصباح والمساء</a> · <a href="https://dorar.net/hadith" target="_blank" rel="noopener">الموسوعة الحديثية</a></footer></main><div class="toast" id="toast" role="status"></div><script>
+
+/* تخفيف الألوان: مبهجة وهادئة */
+:root{--bg:#fffaf3;--ink:#3a3355;--muted:#7a7090;--line:#f3e2d3;--accent:#e2799f;--soft:#fdeaf1;--gold:#e9a23b}
+body{background:linear-gradient(180deg,#fffaf3 0%,#fff1f6 55%,#eef7fb 100%) fixed}
+header{border-image:linear-gradient(90deg,#f3a6c0,#f6c58b,#f4e08a,#9bd8cf,#b7acf2) 1}
+.brandmark{background:linear-gradient(135deg,#f3a6c0,#f6c58b)}.brand strong{color:#c85c88}
+.hero{background-image:linear-gradient(270deg,#fff6f9f5 0%,#fff7e8d0 45%,#ffffff30 75%,transparent 100%),url(assets/botanical.png);color:#9a3d68}
+.hero h1{color:#bf4f81}.hero .verse{color:#2f8f86}
+.cat{box-shadow:0 3px 10px #e2799f14}
+.cat:nth-child(1){background:#fdf0bd;color:#7a5a12}.cat:nth-child(1) .ico{color:#e0a020}
+.cat:nth-child(2){background:#e6defa;color:#5a4590}.cat:nth-child(2) .ico{color:#8a6bd6}
+.cat:nth-child(3){background:#d8f1e6;color:#2d6a52}.cat:nth-child(3) .ico{color:#3fae8a}
+.cat:nth-child(4){background:#dbeafc;color:#34609a}.cat:nth-child(4) .ico{color:#5b97dd}
+.cat:nth-child(5){background:#d6f0f2;color:#2a6770}.cat:nth-child(5) .ico{color:#4bb1bd}
+.cat:nth-child(6){background:#fbdcea;color:#8a3d62}.cat:nth-child(6) .ico{color:#d9679a}
+.cat:nth-child(7){background:#fde3d2;color:#85502f}.cat:nth-child(7) .ico{color:#e48a52}
+.cat:nth-child(8){background:#fde4f0;color:#93416a}.cat:nth-child(8) .ico{color:#d9679a}
+.cat.active{border:2px solid #8a6bd6;transform:none}
+.panel{background:linear-gradient(100deg,#e3f5ec,#fff1c9,#fde0ec)}
+.progress i{background:linear-gradient(90deg,#e2799f,#f0b35a,#6cc7b7)}
+.card{border:1px solid #f3e2d3;box-shadow:0 5px 14px #e9a23b12}
+.card:nth-child(3n+1){border-top:4px solid #f0a0bd}.card:nth-child(3n+2){border-top:4px solid #f4c46b}.card:nth-child(3n){border-top:4px solid #7fcfc3}
+.card.done{border-color:#7fcfc3;background:#f6fffc}
+.counter{background:linear-gradient(135deg,#e2799f,#eda35c);box-shadow:0 3px 8px #e2799f33}
+.smallbtn{background:#eaf3fb;color:#3d78ad}.fav{color:#e2599a}.linkbtn,.footer a{color:#c85c88}.toast{background:#c85c88}
+.dark{--bg:#2b2440;--surface:#383055;--line:#54497a;--accent:#f4d27a;--soft:#473e6b;--gold:#f4d27a}
+body.dark{background:linear-gradient(180deg,#2b2440,#382a58 60%,#27405c) fixed}
+.dark .card{background:#383055}.dark .counter{background:linear-gradient(135deg,#f4d27a,#eda35c);color:#2b2440}
+/* التذكيرات */
+#bell{font-size:18px}
+.rem{position:fixed;inset:0;background:#2b244088;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.rem.show{display:flex}
+.rembox{background:var(--surface);color:var(--ink);border-radius:22px;padding:22px;max-width:420px;width:100%;box-shadow:0 12px 40px #0004}
+.rembox h2{margin:0 0 4px;font-size:21px}.rembox p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.remrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);margin-bottom:8px}
+.remrow label{display:flex;align-items:center;gap:8px;font-weight:700}.remrow input[type=time]{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--surface);color:var(--ink)}
+.remact{display:flex;gap:8px;margin-top:12px}.remact button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700}
+.remact .ok{background:linear-gradient(135deg,#e2799f,#eda35c);color:#fff}.remact .no{background:var(--soft);color:var(--ink)}
+.remnote{font-size:12px;color:var(--muted);margin-top:10px}
+</style></head><body><header><div class="inner"><div class="brand"><div class="brandmark" aria-hidden="true">❋</div><div><strong>وِرد</strong><small>أذكاري اليومية</small></div></div><div class="tools"><button class="tool" id="smaller" title="تصغير الخط" aria-label="تصغير الخط">أ−</button><button class="tool" id="larger" title="تكبير الخط" aria-label="تكبير الخط">أ+</button><button class="tool" id="bell" title="التذكيرات" aria-label="التذكيرات">🔔</button><button class="tool" id="theme" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">◐</button></div></div></header><main class="main"><section class="hero"><div class="hero-copy"><h1>ذِكرٌ يرافقكِ كل يوم</h1><p class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p><span class="ref">الرعد: ٢٨</span></div></section><div class="sectionhead"><h2>اختاري وِردكِ</h2><input class="search" id="search" placeholder="ابحثي عن ذكر أو دعاء..." type="search" aria-label="البحث عن ذكر"></div><nav class="categories" id="cats" aria-label="أقسام الأذكار"></nav><div class="panel" id="panel"><div><strong id="title"></strong><small id="summary"></small></div><div><div class="progress" role="progressbar" aria-label="التقدم" id="progress"><i id="bar"></i></div><button class="linkbtn" id="reset">إعادة العدّاد</button></div></div><section class="cards" id="cards" aria-live="polite"></section><footer class="footer">تاج الذِّكر · وِرد<br><a href="https://binbaz.org.sa/fatwas/23415/" target="_blank" rel="noopener">مرجع أذكار الصباح والمساء</a> · <a href="https://dorar.net/hadith" target="_blank" rel="noopener">الموسوعة الحديثية</a></footer></main><div class="toast" id="toast" role="status"></div><script>
 const source=(s,url)=>({s,url});const bukhari=source('صحيح البخاري','https://dorar.net/hadith'),muslim=source('صحيح مسلم','https://dorar.net/hadith'),both=source('متفق عليه','https://dorar.net/hadith'),abud=source('أبو داود والترمذي','https://dorar.net/hadith'),refMorning=source('أبو داود والترمذي','https://binbaz.org.sa/fatwas/2088/'),post=source('صحيح مسلم','https://binbaz.org.sa/fatwas/11352/'),quran=source('القرآن الكريم، البقرة: ٢٥٥','https://quran.com/2/255');
 const tawhid='لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ';
 const ayah='اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
@@ -69,4 +107,50 @@ dua:[item('q-know','طلب العلم','رَبِّ زِدْنِي عِلْمًا
 const cats=[['morning','أذكار الصباح','☀'],['evening','أذكار المساء','☾'],['prayer','بعد الصلاة','✧'],['sleep','أذكار النوم','☽'],['daily','أذكار يومية','❋'],['crown','تاج الذِّكر','◇'],['dua','أدعية مختارة','✿'],['favorites','المفضلة','♡']];
 const all=Object.values(data).flat();const $=id=>document.getElementById(id);const date=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());let prefs={font:23,dark:false,favs:[],day:date(),counts:{}};try{prefs={...prefs,...JSON.parse(localStorage.getItem('wird-v1')||'{}')}}catch{}if(prefs.day!==date()){prefs.day=date();prefs.counts={}}let active=new Date().getHours()<15?'morning':'evening';const save=()=>{try{localStorage.setItem('wird-v1',JSON.stringify(prefs))}catch{}};const fmt=n=>n.toLocaleString('ar-SA');const norm=s=>s.normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا');let timer;function msg(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),1800)}function apply(){document.body.classList.toggle('dark',prefs.dark);document.documentElement.style.setProperty('--textsize',prefs.font+'px');$('theme').setAttribute('aria-pressed',prefs.dark)}function list(){const query=norm($('search').value.trim());return query?all.filter(a=>norm(a.title+' '+a.text).includes(query)):(active==='favorites'?all.filter(a=>prefs.favs.includes(a.id)):data[active])}function render(){if(prefs.day!==date()){prefs.day=date();prefs.counts={};save()}$('cats').replaceChildren();cats.forEach(([id,label,ico])=>{const b=document.createElement('button');b.className='cat'+(id===active?' active':'');b.setAttribute('aria-pressed',id===active);const icon=document.createElement('span');icon.className='ico';icon.textContent=ico;const t=document.createElement('span');t.textContent=label;b.append(icon,t);b.onclick=()=>{active=id;$('search').value='';render()};$('cats').append(b)});const arr=list(),counted=arr.filter(a=>a.n!==null);const done=counted.filter(a=>(prefs.counts[a.id]||0)>=a.n).length;$('title').textContent=$('search').value?'نتائج البحث':cats.find(c=>c[0]===active)[1];$('summary').textContent=counted.length?fmt(done)+' من '+fmt(counted.length)+' أذكار مكتملة':fmt(arr.length)+' ذكر';$('bar').style.width=(counted.length?100*done/counted.length:0)+'%';$('progress').setAttribute('aria-valuenow',counted.length?Math.round(100*done/counted.length):0);$('progress').setAttribute('aria-valuemin','0');$('progress').setAttribute('aria-valuemax','100');$('cards').replaceChildren();if(!arr.length){let d=document.createElement('div');d.className='empty';d.textContent=active==='favorites'&&!$('search').value?'أضيفي أذكاركِ المفضلة بالضغط على القلب.':'لا توجد نتائج مطابقة.';$('cards').append(d)}for(const a of arr){let n=prefs.counts[a.id]||0;const art=document.createElement('article');art.className='card'+(a.n!==null&&n>=a.n?' done':'');const top=document.createElement('div');top.className='cardtop';const title=document.createElement('h3');title.textContent=a.title;const f=document.createElement('button');f.className='fav';const fav=prefs.favs.includes(a.id);f.textContent=fav?'♥':'♡';f.setAttribute('aria-label',fav?'إزالة من المفضلة':'إضافة للمفضلة');f.setAttribute('aria-pressed',fav);f.onclick=()=>{prefs.favs=fav?prefs.favs.filter(i=>i!==a.id):[...prefs.favs,a.id];save();render()};top.append(title,f);const p=document.createElement('p');p.className='dhikr';p.textContent=a.text;const foot=document.createElement('div');foot.className='cardbottom';const link=document.createElement('a');link.className='source';link.href=a.url;link.target='_blank';link.rel='noopener';link.textContent=a.s;const group=document.createElement('div');group.className='countgroup';const copy=document.createElement('button');copy.className='smallbtn';copy.textContent='نسخ';copy.onclick=async()=>{try{await navigator.clipboard.writeText(a.text);msg('تم النسخ')}catch{msg('يمكنك تحديد النص ونسخه')}};group.append(copy);const btn=document.createElement('button');btn.className='counter';btn.textContent=a.n===null?'العدد: '+fmt(n):n>=a.n?'تم ✓':fmt(n)+' / '+fmt(a.n);btn.disabled=a.n!==null&&n>=a.n;btn.setAttribute('aria-label','تسجيل تكرار '+a.title+'، '+n);btn.onclick=()=>{prefs.counts[a.id]=n+1;save();render()};group.append(btn);foot.append(link,group);art.append(top,p,foot);$('cards').append(art)}}
 $('search').oninput=render;$('reset').onclick=()=>{if(confirm('إعادة عدّادات القسم المعروض؟')){for(const a of list())delete prefs.counts[a.id];save();render()}};$('larger').onclick=()=>{prefs.font=Math.min(38,prefs.font+2);save();apply()};$('smaller').onclick=()=>{prefs.font=Math.max(17,prefs.font-2);save();apply()};$('theme').onclick=()=>{prefs.dark=!prefs.dark;save();apply()};apply();render();
-</script></body></html>
+</script><div class="rem" id="rem" role="dialog" aria-modal="true" aria-labelledby="remt"><div class="rembox"><h2 id="remt">🔔 تذكيرات الأذكار</h2><p>اختاري الأوقات اللي تبين التذكير فيها.</p>
+<div class="remrow"><label><input type="checkbox" id="r1" checked>☀ أذكار الصباح</label><input type="time" id="t1" value="06:00"></div>
+<div class="remrow"><label><input type="checkbox" id="r2" checked>☾ أذكار المساء</label><input type="time" id="t2" value="17:00"></div>
+<div class="remrow"><label><input type="checkbox" id="r3" checked>☽ أذكار النوم</label><input type="time" id="t3" value="22:00"></div>
+<div class="remact"><button class="ok" id="remok">حفظ وتفعيل</button><button class="no" id="remno">إغلاق</button></div>
+<div class="remnote" id="remnote">يصلك التذكير عندما يكون الموقع مفتوحًا في المتصفح (يفضّل إضافته للشاشة الرئيسية).</div></div></div>
+<script>
+(function(){
+const K='wird-rem-v1',$=id=>document.getElementById(id);
+const items=[['1','أذكار الصباح','☀ حان وقت أذكار الصباح','morning'],['2','أذكار المساء','☾ حان وقت أذكار المساء','evening'],['3','أذكار النوم','☽ حان وقت أذكار النوم','sleep']];
+let st={on:false,r:{1:true,2:true,3:true},t:{1:'06:00',2:'17:00',3:'22:00'},sent:{}};
+try{st={...st,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date());
+const hm=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+function fill(){items.forEach(([i])=>{$('r'+i).checked=!!st.r[i];$('t'+i).value=st.t[i]})}
+async function fire(title,body){
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,{body,icon:'assets/botanical.png',dir:'rtl',lang:'ar'});return}}}catch{}
+ try{new Notification(title,{body,dir:'rtl',lang:'ar',icon:'assets/botanical.png'})}catch{}
+}
+function tick(){
+ if(!st.on||!('Notification' in window)||Notification.permission!=='granted')return;
+ const d=day(),now=hm();
+ items.forEach(([i,name,txt])=>{
+  if(!st.r[i])return;const key=d+'-'+i;
+  if(st.sent[key])return;
+  if(now>=st.t[i]&&now<=addMin(st.t[i],90)){st.sent[key]=1;save();fire('وِرد',txt+' — ابدئي وِردكِ الآن')}
+ });
+}
+function addMin(t,m){let[h,mi]=t.split(':').map(Number);let x=Math.min(h*60+mi+m,1439);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+$('bell').onclick=()=>{fill();$('rem').classList.add('show')};
+$('remno').onclick=()=>$('rem').classList.remove('show');
+$('rem').onclick=e=>{if(e.target===$('rem'))$('rem').classList.remove('show')};
+$('remok').onclick=async()=>{
+ items.forEach(([i])=>{st.r[i]=$('r'+i).checked;st.t[i]=$('t'+i).value||st.t[i]});
+ if(!('Notification' in window)){$('remnote').textContent='متصفحك لا يدعم الإشعارات.';return}
+ let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+ if(p!=='granted'){st.on=false;save();$('remnote').textContent='لم يتم السماح بالإشعارات. فعّليها من إعدادات الموقع في المتصفح.';return}
+ st.on=true;st.sent={};save();
+ try{if('serviceWorker' in navigator)await navigator.serviceWorker.register('sw.js')}catch{}
+ $('rem').classList.remove('show');fire('وِرد','تم تفعيل التذكيرات ✓');tick();
+};
+setInterval(tick,30000);document.addEventListener('visibilitychange',tick);tick();
+if(st.on&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
