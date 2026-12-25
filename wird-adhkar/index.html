@@ -22,6 +22,34 @@ header{background:#fffafeeF;backdrop-filter:blur(12px)}.brandmark{background:#f9
 .counter{background:#864e9f}.smallbtn{background:#f8e8f2;color:#80466f}.fav{color:#bd5089}.footer{margin-top:25px}
 .dark{--bg:#241d30;--surface:#30273c;--ink:#f8edf9;--muted:#ccbbd9;--line:#51435e;--accent:#e6b8f3;--soft:#45344e;--gold:#fec7dd}.dark header{background:#30273cef}.dark .brand strong{color:#f4cee8}.dark .panel{background:#46334d}.dark .card{border-color:var(--line)}.dark .counter{background:#e6b8f3;color:#362342}.dark .smallbtn{background:#4d3b58;color:#f4cee8}
 @media(max-width:650px){.hero{background-position:40% center;min-height:205px}.hero-copy{max-width:87%;background:transparent}.categories{gap:8px}}
+
+/* ألوان مبهجة */
+:root{--bg:#fff6e5;--ink:#2f2a55;--muted:#6b5f8a;--line:#ffd9a8;--accent:#ff5d8f;--soft:#ffe3ef;--gold:#ff9f1c}
+body{background:linear-gradient(180deg,#fff2d6 0%,#ffe6f1 45%,#e4f6ff 100%) fixed}
+header{background:#ffffffe6;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#ff5d8f,#ff9f1c,#ffd23f,#2ec4b6,#6a5cff) 1}
+.brandmark{background:linear-gradient(135deg,#ff5d8f,#ff9f1c);color:#fff}.brand strong{color:#e0307a}
+.hero{background-image:linear-gradient(270deg,#fff0f6f2 0%,#fff3d9c4 40%,#ffffff40 70%,transparent 100%),url(assets/botanical.png);color:#a8205f}
+.hero h1{color:#d62f7a}.hero .verse{color:#0e8a80}
+.cat{box-shadow:0 5px 14px #ff5d8f22;border-radius:20px}.cat:hover{transform:translateY(-3px) rotate(-1deg)}
+.cat:nth-child(1){background:#ffe066;color:#7a4b00}.cat:nth-child(1) .ico{color:#ff8a00}
+.cat:nth-child(2){background:#c9b8ff;color:#3d2a8f}.cat:nth-child(2) .ico{color:#6a3df0}
+.cat:nth-child(3){background:#9be8c9;color:#0b5c44}.cat:nth-child(3) .ico{color:#12a37a}
+.cat:nth-child(4){background:#a9d3ff;color:#154a8a}.cat:nth-child(4) .ico{color:#2f80ed}
+.cat:nth-child(5){background:#8eeaf0;color:#0a5a66}.cat:nth-child(5) .ico{color:#0aa5b8}
+.cat:nth-child(6){background:#ffb3d1;color:#8a1450}.cat:nth-child(6) .ico{color:#e0307a}
+.cat:nth-child(7){background:#ffc9a3;color:#8a3a10}.cat:nth-child(7) .ico{color:#f26a1b}
+.cat:nth-child(8){background:#ffd1e8;color:#9c1f66}.cat:nth-child(8) .ico{color:#e0307a}
+.cat.active{border:3px solid #2f2a55;transform:scale(1.03)}
+.panel{background:linear-gradient(100deg,#c9f5e1,#ffe9a8,#ffc7de);border-radius:20px}
+.progress{background:#ffffffaa;height:10px}.progress i{background:linear-gradient(90deg,#ff5d8f,#ff9f1c,#2ec4b6)}
+.card{border:2px solid #ffe0c2;border-radius:22px;box-shadow:0 8px 20px #ff9f1c1f}.card:nth-child(3n+1){border-top:6px solid #ff5d8f}.card:nth-child(3n+2){border-top:6px solid #ffb703}.card:nth-child(3n){border-top:6px solid #2ec4b6}
+.card.done{border-color:#2ec4b6;background:#f0fffb}
+.counter{background:linear-gradient(135deg,#ff5d8f,#ff9f1c);border-radius:14px;box-shadow:0 4px 10px #ff5d8f44}
+.smallbtn{background:#e4f6ff;color:#1a6fb0}.fav{color:#ff3d7f}.linkbtn{color:#d62f7a}
+.footer{color:#6b5f8a}.footer a{color:#d62f7a}.toast{background:#ff5d8f}
+.dark{--bg:#2a1f47;--surface:#3a2c5e;--ink:#fff4fb;--muted:#e0d2f5;--line:#5b4a85;--accent:#ffd23f;--soft:#4b3a78;--gold:#ffd23f}
+.dark body,body.dark{background:linear-gradient(180deg,#2a1f47,#3b2160 60%,#1f3a5f) fixed}
+.dark header{background:#3a2c5eee}.dark .brand strong{color:#ffd1e8}.dark .card{background:#3a2c5e;border-color:#5b4a85}.dark .card.done{background:#2e4a5a}.dark .counter{color:#2a1f47;background:linear-gradient(135deg,#ffd23f,#ff9f1c)}.dark .smallbtn{background:#4b3a78;color:#ffd1e8}.dark .panel{background:linear-gradient(100deg,#3b6b63,#6b5a2e,#7a3b5e)}
 </style></head><body><header><div class="inner"><div class="brand"><div class="brandmark" aria-hidden="true">❋</div><div><strong>وِرد</strong><small>أذكاري اليومية</small></div></div><div class="tools"><button class="tool" id="smaller" title="تصغير الخط" aria-label="تصغير الخط">أ−</button><button class="tool" id="larger" title="تكبير الخط" aria-label="تكبير الخط">أ+</button><button class="tool" id="theme" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">◐</button></div></div></header><main class="main"><section class="hero"><div class="hero-copy"><h1>ذِكرٌ يرافقكِ كل يوم</h1><p class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p><span class="ref">الرعد: ٢٨</span></div></section><div class="sectionhead"><h2>اختاري وِردكِ</h2><input class="search" id="search" placeholder="ابحثي عن ذكر أو دعاء..." type="search" aria-label="البحث عن ذكر"></div><nav class="categories" id="cats" aria-label="أقسام الأذكار"></nav><div class="panel" id="panel"><div><strong id="title"></strong><small id="summary"></small></div><div><div class="progress" role="progressbar" aria-label="التقدم" id="progress"><i id="bar"></i></div><button class="linkbtn" id="reset">إعادة العدّاد</button></div></div><section class="cards" id="cards" aria-live="polite"></section><footer class="footer">تاج الذِّكر · وِرد<br><a href="https://binbaz.org.sa/fatwas/23415/" target="_blank" rel="noopener">مرجع أذكار الصباح والمساء</a> · <a href="https://dorar.net/hadith" target="_blank" rel="noopener">الموسوعة الحديثية</a></footer></main><div class="toast" id="toast" role="status"></div><script>
 const source=(s,url)=>({s,url});const bukhari=source('صحيح البخاري','https://dorar.net/hadith'),muslim=source('صحيح مسلم','https://dorar.net/hadith'),both=source('متفق عليه','https://dorar.net/hadith'),abud=source('أبو داود والترمذي','https://dorar.net/hadith'),refMorning=source('أبو داود والترمذي','https://binbaz.org.sa/fatwas/2088/'),post=source('صحيح مسلم','https://binbaz.org.sa/fatwas/11352/'),quran=source('القرآن الكريم، البقرة: ٢٥٥','https://quran.com/2/255');
 const tawhid='لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ';
