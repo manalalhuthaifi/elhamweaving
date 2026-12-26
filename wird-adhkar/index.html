@@ -136,8 +136,7 @@ $('search').oninput=render;$('reset').onclick=()=>{if(confirm('إعادة عدّ
 <div class="seg" id="seg"><button data-m="auto">تلقائي</button><button data-m="light">فاتح</button><button data-m="dark">داكن</button></div>
 <div class="sline"></div>
 <div class="sec">التذكير</div><div class="rstat" id="rstat">غير مفعّل</div>
-<div class="rrow"><label><input type="checkbox" id="rm">أذكار الصباح</label><input type="time" id="tm" value="06:00"></div>
-<div class="rrow"><label><input type="checkbox" id="re">أذكار المساء</label><input type="time" id="te" value="17:00"></div>
+<div id="rrows"></div>
 <div class="lbl">المنطقة الزمنية</div><select id="tz"></select>
 <button class="sbtn" id="ron">تفعيل التذكير</button><button class="sbtn alt" id="roff" style="display:none">إيقاف التذكير</button>
 <div class="snote" id="rnote">يصل التنبيه عادةً خلال دقائق من الوقت المختار، حتى لو كان الموقع مغلقًا. لا نطلب موقعك ولا حسابًا؛ نحفظ اشتراك الإشعارات وأوقاتك فقط، وتُحذف عند الإيقاف. على الآيفون: أضيفي الموقع إلى «الشاشة الرئيسية» أولًا (مشاركة ثم إضافة إلى الشاشة الرئيسية) ثم فعّلي التذكير من التطبيق.</div>
@@ -146,10 +145,14 @@ $('search').oninput=render;$('reset').onclick=()=>{if(confirm('إعادة عدّ
 <script>
 (function(){
 const g=id=>document.getElementById(id),K='wird-rem-v2',SZ=[17,20,23,27,31];
-let R={on:false,m:{en:true,t:'06:00'},e:{en:true,t:'17:00'},tz:''};
+const SLOTS=[['m','أذكار الصباح','06:00','morning'],['c1','👑 تاج الذِّكر (١)','10:00','crown1'],['c2','👑 تاج الذِّكر (٢)','14:00','crown2'],['e','أذكار المساء','17:00','evening'],['c3','👑 تاج الذِّكر (٣)','19:30','crown3'],['s','أذكار النوم','22:00','sleep']];
+let R={on:false,tz:'',v:0};
 try{R={...R,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
 const dev=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Riyadh'}catch{return 'Asia/Riyadh'}})();
 if(!R.tz)R.tz=dev;
+SLOTS.forEach(([k,,t])=>{if(!R[k]||typeof R[k]!=='object')R[k]={en:true,t}});
+g('rrows').innerHTML=SLOTS.map(([k,l,t])=>'<div class="rrow"><label><input type="checkbox" id="r_'+k+'">'+l+'</label><input type="time" id="t_'+k+'" value="'+t+'"></div>').join('');
+function readDom(){SLOTS.forEach(([k,,t])=>{R[k]={en:g('r_'+k).checked,t:g('t_'+k).value||t}});R.tz=g('tz').value}
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch{}};
 // theme
 if(prefs.modeV!==2){prefs.mode='light';prefs.modeV=2;save()}
@@ -161,13 +164,13 @@ function paint(){
  const i=SZ.reduce((b,v,k)=>Math.abs(v-prefs.font)<Math.abs(SZ[b]-prefs.font)?k:b,0);
  g('dots').innerHTML=SZ.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
  g('seg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===prefs.mode));
- g('rm').checked=R.m.en;g('re').checked=R.e.en;g('tm').value=R.m.t;g('te').value=R.e.t;g('tz').value=R.tz;
+ SLOTS.forEach(([k])=>{g('r_'+k).checked=R[k].en;g('t_'+k).value=R[k].t});g('tz').value=R.tz;
  g('ron').style.display=R.on?'none':'';g('roff').style.display=R.on?'':'none';
  g('rstat').textContent=R.on?('مفعّل · القادم: '+nxt()):'غير مفعّل';
 }
 function fmt12(t){const[h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'ص':'م')}
 function nxt(){let now;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:R.tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');now=(+p[0]%24)*60+ +p[1]}catch{now=0}
- const c=[];[R.m,R.e].forEach(x=>{if(x.en){const[h,m]=x.t.split(':').map(Number);const a=h*60+m;c.push({a,d:a>now?0:1,t:x.t})}});
+ const c=[];SLOTS.map(x=>R[x[0]]).forEach(x=>{if(x.en){const[h,m]=x.t.split(':').map(Number);const a=h*60+m;c.push({a,d:a>now?0:1,t:x.t})}});
  if(!c.length)return '—';c.sort((x,y)=>(x.d*1440+x.a)-(y.d*1440+y.a));return (c[0].d?'غدًا ':'اليوم ')+fmt12(c[0].t)}
 // tz list
 const zones=[...new Set([dev,'Asia/Riyadh','Asia/Dubai','Asia/Kuwait','Asia/Qatar','Asia/Baghdad','Africa/Cairo','Asia/Amman','Africa/Casablanca','Europe/London','America/New_York'])];
@@ -182,12 +185,12 @@ g('seg').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){prefs.mo
 const note=t=>g('rnote').textContent=t;
 function b64(s){const p='='.repeat((4-s.length%4)%4),r=(s+p).replace(/-/g,'+').replace(/_/g,'/'),raw=atob(r);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
 async function post(sub){return fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)})}
-function body(sub){return{sub:sub.toJSON(),times:{morning:R.m.en?R.m.t:null,evening:R.e.en?R.e.t:null},tz:R.tz}}
+function body(sub){return{sub:sub.toJSON(),times:Object.fromEntries(SLOTS.map(([k,,,n])=>[n,R[k].en?R[k].t:null])),tz:R.tz}}
 async function reg(){return navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)}
 async function enable(){
  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){note('جهازك أو المتصفح لا يدعم الإشعارات. على الآيفون أضيفي الموقع إلى «الشاشة الرئيسية» أولًا ثم افتحيه من هناك.');return}
- R.m={en:g('rm').checked,t:g('tm').value||'06:00'};R.e={en:g('re').checked,t:g('te').value||'17:00'};R.tz=g('tz').value;
- if(!R.m.en&&!R.e.en){note('اختاري وقتًا واحدًا على الأقل.');return}
+ readDom();
+ if(!SLOTS.some(([k])=>R[k].en)){note('اختاري وقتًا واحدًا على الأقل.');return}
  try{
   const p=await Notification.requestPermission();if(p!=='granted'){note('لم يتم السماح بالإشعارات. فعّليها من إعدادات الجهاز للموقع ثم أعيدي المحاولة.');return}
   const sw=await reg();const k=(await (await fetch('/api/vapid')).json()).key;if(!k){note('الخدمة غير جاهزة بعد، حاولي بعد قليل.');return}
@@ -199,9 +202,10 @@ async function disable(){
  try{const sw=await navigator.serviceWorker.ready;const sub=await sw.pushManager.getSubscription();if(sub){await post({action:'unsubscribe',sub:sub.toJSON()});await sub.unsubscribe()}}catch{}
  R.on=false;sv();paint();note('تم إيقاف التذكير وحذف اشتراكك.');
 }
-async function resync(){if(!R.on)return;R.m={en:g('rm').checked,t:g('tm').value||'06:00'};R.e={en:g('re').checked,t:g('te').value||'17:00'};R.tz=g('tz').value;sv();
+async function resync(){if(!R.on)return;readDom();R.v=2;sv();
  try{const sw=await navigator.serviceWorker.ready;const sub=await sw.pushManager.getSubscription();if(sub){await post(body(sub));paint()}}catch{}}
-g('ron').onclick=enable;g('roff').onclick=disable;['rm','re','tm','te','tz'].forEach(id=>g(id).addEventListener('change',resync));
+g('ron').onclick=enable;g('roff').onclick=disable;g('rrows').addEventListener('change',resync);g('tz').addEventListener('change',resync);
+if(R.on&&R.v!==2)setTimeout(resync,1500);
 if('serviceWorker' in navigator)reg().catch(()=>{});
 window.apply();paint();
 })();

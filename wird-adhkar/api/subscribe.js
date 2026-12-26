@@ -9,9 +9,9 @@ module.exports=async(req,res)=>{
   if(typeof ep!=='string'||!ep.startsWith('https://')||ep.length>1000)return res.status(400).json({error:'sub'});
   if(b.action==='unsubscribe'){await db.remove(ep);return res.status(200).json({ok:true});}
   const t=b.times||{};
-  if(!okT(t.morning??null)||!okT(t.evening??null))return res.status(400).json({error:'times'});
+  const KEYS=['morning','evening','crown1','crown2','crown3','sleep'];const times={};for(const k of KEYS){const v=t[k]??null;if(!okT(v))return res.status(400).json({error:'times'});times[k]=v}
   const tz=okTz(b.tz)?b.tz:'Asia/Riyadh';
-  await db.upsert({endpoint:ep,sub:b.sub,times:{morning:t.morning??null,evening:t.evening??null},tz,last_sent:{}});
+  await db.upsert({endpoint:ep,sub:b.sub,times,tz,last_sent:{}});
   res.status(200).json({ok:true});
  }catch(e){res.status(500).json({error:'server'});}
 };
