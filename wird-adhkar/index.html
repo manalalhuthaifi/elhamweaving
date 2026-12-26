@@ -149,7 +149,7 @@ $('search').oninput=render;$('reset').onclick=()=>{if(confirm('إعادة عدّ
 <script>
 (function(){
 const g=id=>document.getElementById(id),K='wird-rem-v2',SZ=[17,20,23,27,31];
-const SLOTS=[['m','أذكار الصباح','06:00','morning'],['c1','👑 تاج الذِّكر (١)','10:00','crown1'],['c2','👑 تاج الذِّكر (٢)','14:00','crown2'],['e','أذكار المساء','17:00','evening'],['c3','👑 تاج الذِّكر (٣)','19:30','crown3'],['s','أذكار النوم','22:00','sleep']];
+const SLOTS=[['m','أذكار الصباح','06:00','morning'],['e','أذكار المساء','17:00','evening'],['s','أذكار النوم','22:00','sleep']];
 let R={on:false,tz:'',v:0};
 try{R={...R,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
 const dev=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Riyadh'}catch{return 'Asia/Riyadh'}})();
@@ -207,10 +207,10 @@ async function disable(){
  try{const sw=await navigator.serviceWorker.ready;const sub=await sw.pushManager.getSubscription();if(sub){await post({action:'unsubscribe',sub:sub.toJSON()});await sub.unsubscribe()}}catch{}
  R.on=false;sv();paint();note('تم إيقاف التذكير وحذف اشتراكك.');
 }
-async function resync(){if(!R.on)return;readDom();R.v=3;sv();
+async function resync(){if(!R.on)return;readDom();R.v=4;sv();
  try{const sw=await navigator.serviceWorker.ready;const sub=await sw.pushManager.getSubscription();if(sub){await post(body(sub));paint()}}catch{}}
 g('ron').onclick=enable;g('roff').onclick=disable;g('rrows').addEventListener('change',resync);['iv_en','iv_every','iv_from','iv_to'].forEach(id=>g(id).addEventListener('change',resync));g('tz').addEventListener('change',resync);
-if(R.on&&R.v!==3)setTimeout(resync,1500);
+if(R.on&&R.v!==4)setTimeout(resync,1500);
 if('serviceWorker' in navigator)reg().catch(()=>{});
 window.apply();paint();
 })();
