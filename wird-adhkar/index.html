@@ -137,11 +137,14 @@ $('search').oninput=render;$('reset').onclick=()=>{if(confirm('إعادة عدّ
 <div class="sline"></div>
 <div class="sec">التذكير</div><div class="rstat" id="rstat">غير مفعّل</div>
 <div id="rrows"></div>
-<div class="rrow" style="margin-top:6px;border-top:1px solid var(--line);padding-top:14px"><label><input type="checkbox" id="iv_en">⏱ تذكير متكرر</label></div>
-<div class="rrow"><span class="rstat">الذكر</span><select id="iv_kind" style="min-width:150px;width:auto"><option value="both">الحوقلة وتاج الذِّكر</option><option value="haw">الحوقلة</option><option value="crown">تاج الذِّكر</option></select></div>
-<div class="rrow"><span class="rstat">كل</span><select id="iv_every" style="min-width:150px;width:auto"><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="60">ساعة</option><option value="120">ساعتين</option></select></div>
-<div class="rrow"><span class="rstat">من</span><input type="time" id="iv_from" value="08:00"></div>
-<div class="rrow"><span class="rstat">إلى</span><input type="time" id="iv_to" value="22:00"></div>
+<div class="rrow" style="margin-top:6px;border-top:1px solid var(--line);padding-top:14px"><label><input type="checkbox" id="iv_haw_en">⏱ تذكير الحوقلة متكرر</label></div>
+<div class="rrow"><span class="rstat">كل</span><select id="iv_haw_every" style="min-width:150px;width:auto"><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="60">ساعة</option><option value="120">ساعتين</option></select></div>
+<div class="rrow"><span class="rstat">من</span><input type="time" id="iv_haw_from" value="08:00"></div>
+<div class="rrow"><span class="rstat">إلى</span><input type="time" id="iv_haw_to" value="22:00"></div>
+<div class="rrow" style="margin-top:6px;border-top:1px solid var(--line);padding-top:14px"><label><input type="checkbox" id="iv_crown_en">⏱ تذكير تاج الذِّكر متكرر</label></div>
+<div class="rrow"><span class="rstat">كل</span><select id="iv_crown_every" style="min-width:150px;width:auto"><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="60">ساعة</option><option value="120">ساعتين</option></select></div>
+<div class="rrow"><span class="rstat">من</span><input type="time" id="iv_crown_from" value="08:00"></div>
+<div class="rrow"><span class="rstat">إلى</span><input type="time" id="iv_crown_to" value="22:00"></div>
 <div class="lbl">المنطقة الزمنية</div><select id="tz"></select>
 <button class="sbtn" id="ron">تفعيل التذكير</button><button class="sbtn alt" id="roff" style="display:none">إيقاف التذكير</button>
 <div class="snote" id="rnote">يصل التنبيه عادةً خلال دقائق من الوقت المختار، حتى لو كان الموقع مغلقًا. لا نطلب موقعك ولا حسابًا؛ نحفظ اشتراك الإشعارات وأوقاتك فقط، وتُحذف عند الإيقاف. على الآيفون: أضيفي الموقع إلى «الشاشة الرئيسية» أولًا (مشاركة ثم إضافة إلى الشاشة الرئيسية) ثم فعّلي التذكير من التطبيق.</div>
@@ -157,8 +160,8 @@ const dev=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'As
 if(!R.tz)R.tz=dev;
 SLOTS.forEach(([k,,t])=>{if(!R[k]||typeof R[k]!=='object')R[k]={en:true,t}});
 g('rrows').innerHTML=SLOTS.map(([k,l,t])=>'<div class="rrow"><label><input type="checkbox" id="r_'+k+'">'+l+'</label><input type="time" id="t_'+k+'" value="'+t+'"></div>').join('');
-if(!R.iv||typeof R.iv!=='object')R.iv={kind:'both',en:false,every:60,from:'08:00',to:'22:00'};
-function readDom(){SLOTS.forEach(([k,,t])=>{R[k]={en:g('r_'+k).checked,t:g('t_'+k).value||t}});R.iv={kind:g('iv_kind').value,en:g('iv_en').checked,every:+g('iv_every').value||60,from:g('iv_from').value||'08:00',to:g('iv_to').value||'22:00'};R.tz=g('tz').value}
+const D0=()=>({en:false,every:60,from:'08:00',to:'22:00'});if(!R.ivs||typeof R.ivs!=='object')R.ivs={haw:D0(),crown:D0()};const IVK=['haw','crown'];
+function readDom(){SLOTS.forEach(([k,,t])=>{R[k]={en:g('r_'+k).checked,t:g('t_'+k).value||t}});IVK.forEach(k=>{R.ivs[k]={en:g('iv_'+k+'_en').checked,every:+g('iv_'+k+'_every').value||60,from:g('iv_'+k+'_from').value||'08:00',to:g('iv_'+k+'_to').value||'22:00'}});R.tz=g('tz').value}
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch{}};
 // theme
 if(prefs.modeV!==2){prefs.mode='light';prefs.modeV=2;save()}
@@ -170,7 +173,7 @@ function paint(){
  const i=SZ.reduce((b,v,k)=>Math.abs(v-prefs.font)<Math.abs(SZ[b]-prefs.font)?k:b,0);
  g('dots').innerHTML=SZ.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
  g('seg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===prefs.mode));
- SLOTS.forEach(([k])=>{g('r_'+k).checked=R[k].en;g('t_'+k).value=R[k].t});g('tz').value=R.tz;g('iv_en').checked=R.iv.en;g('iv_kind').value=R.iv.kind||'both';g('iv_every').value=String(R.iv.every);g('iv_from').value=R.iv.from;g('iv_to').value=R.iv.to;
+ SLOTS.forEach(([k])=>{g('r_'+k).checked=R[k].en;g('t_'+k).value=R[k].t});g('tz').value=R.tz;IVK.forEach(k=>{const v=R.ivs[k];g('iv_'+k+'_en').checked=v.en;g('iv_'+k+'_every').value=String(v.every);g('iv_'+k+'_from').value=v.from;g('iv_'+k+'_to').value=v.to});
  g('ron').style.display=R.on?'none':'';g('roff').style.display=R.on?'':'none';
  g('rstat').textContent=R.on?('مفعّل · القادم: '+nxt()):'غير مفعّل';
 }
@@ -191,12 +194,12 @@ g('seg').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){prefs.mo
 const note=t=>g('rnote').textContent=t;
 function b64(s){const p='='.repeat((4-s.length%4)%4),r=(s+p).replace(/-/g,'+').replace(/_/g,'/'),raw=atob(r);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
 async function post(sub){return fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)})}
-function body(sub){return{sub:sub.toJSON(),times:{...Object.fromEntries(SLOTS.map(([k,,,n])=>[n,R[k].en?R[k].t:null])),interval:R.iv.en?{kind:R.iv.kind,every:R.iv.every,from:R.iv.from,to:R.iv.to}:null},tz:R.tz}}
+function body(sub){return{sub:sub.toJSON(),times:{...Object.fromEntries(SLOTS.map(([k,,,n])=>[n,R[k].en?R[k].t:null])),intervalHaw:R.ivs.haw.en?{every:R.ivs.haw.every,from:R.ivs.haw.from,to:R.ivs.haw.to}:null,intervalCrown:R.ivs.crown.en?{every:R.ivs.crown.every,from:R.ivs.crown.from,to:R.ivs.crown.to}:null},tz:R.tz}}
 async function reg(){return navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)}
 async function enable(){
  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){note('جهازك أو المتصفح لا يدعم الإشعارات. على الآيفون أضيفي الموقع إلى «الشاشة الرئيسية» أولًا ثم افتحيه من هناك.');return}
  readDom();
- if(!SLOTS.some(([k])=>R[k].en)&&!R.iv.en){note('اختاري وقتًا واحدًا على الأقل.');return}
+ if(!SLOTS.some(([k])=>R[k].en)&&!R.ivs.haw.en&&!R.ivs.crown.en){note('اختاري وقتًا واحدًا على الأقل.');return}
  try{
   const p=await Notification.requestPermission();if(p!=='granted'){note('لم يتم السماح بالإشعارات. فعّليها من إعدادات الجهاز للموقع ثم أعيدي المحاولة.');return}
   const sw=await reg();const k=(await (await fetch('/api/vapid')).json()).key;if(!k){note('الخدمة غير جاهزة بعد، حاولي بعد قليل.');return}
@@ -208,10 +211,10 @@ async function disable(){
  try{const sw=await navigator.serviceWorker.ready;const sub=await sw.pushManager.getSubscription();if(sub){await post({action:'unsubscribe',sub:sub.toJSON()});await sub.unsubscribe()}}catch{}
  R.on=false;sv();paint();note('تم إيقاف التذكير وحذف اشتراكك.');
 }
-async function resync(){if(!R.on)return;readDom();R.v=5;sv();
+async function resync(){if(!R.on)return;readDom();R.v=6;sv();
  try{const sw=await navigator.serviceWorker.ready;const sub=await sw.pushManager.getSubscription();if(sub){await post(body(sub));paint()}}catch{}}
-g('ron').onclick=enable;g('roff').onclick=disable;g('rrows').addEventListener('change',resync);['iv_en','iv_kind','iv_every','iv_from','iv_to'].forEach(id=>g(id).addEventListener('change',resync));g('tz').addEventListener('change',resync);
-if(R.on&&R.v!==5)setTimeout(resync,1500);
+g('ron').onclick=enable;g('roff').onclick=disable;g('rrows').addEventListener('change',resync);IVK.forEach(k=>['en','every','from','to'].forEach(x=>g('iv_'+k+'_'+x).addEventListener('change',resync)));g('tz').addEventListener('change',resync);
+if(R.on&&R.v!==6)setTimeout(resync,1500);
 if('serviceWorker' in navigator)reg().catch(()=>{});
 window.apply();paint();
 })();

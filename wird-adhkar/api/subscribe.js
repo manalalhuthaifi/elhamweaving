@@ -10,7 +10,7 @@ module.exports=async(req,res)=>{
   if(b.action==='unsubscribe'){await db.remove(ep);return res.status(200).json({ok:true});}
   const t=b.times||{};
   const KEYS=['morning','evening','crown1','crown2','crown3','sleep'];const times={};for(const k of KEYS){const v=t[k]??null;if(!okT(v))return res.status(400).json({error:'times'});times[k]=v}
-  const iv=t.interval;if(iv){if(![15,30,60,120].includes(iv.every)||!okT(iv.from)||!okT(iv.to))return res.status(400).json({error:'interval'});times.interval={kind:['both','haw','crown'].includes(iv.kind)?iv.kind:'both',every:iv.every,from:iv.from,to:iv.to}}else times.interval=null;
+  for(const [src,dst] of [['intervalHaw','intervalHaw'],['intervalCrown','intervalCrown']]){const iv=t[src];if(iv){if(![15,30,60,120].includes(iv.every)||!okT(iv.from)||!okT(iv.to))return res.status(400).json({error:'interval'});times[dst]={every:iv.every,from:iv.from,to:iv.to}}else times[dst]=null}
   const tz=okTz(b.tz)?b.tz:'Asia/Riyadh';
   await db.upsert({endpoint:ep,sub:b.sub,times,tz,last_sent:{}});
   res.status(200).json({ok:true});
