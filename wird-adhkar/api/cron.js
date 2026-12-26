@@ -24,6 +24,17 @@ module.exports=async(req,res)=>{
     catch(e){if(e.statusCode===404||e.statusCode===410){await db.drop(r.endpoint);removed++;return;}}
    }
   }
+  const iv=r.times&&r.times.interval;
+  if(iv&&iv.every){
+   const f=iv.from.split(':').map(Number),e=iv.to.split(':').map(Number),from=f[0]*60+f[1],to=e[0]*60+e[1];
+   if(min>=from&&min<=to){
+    const idx=Math.floor((min-from)/iv.every),key=day+'#'+idx;
+    if(last.iv!==key){
+     try{await webpush.sendNotification(r.sub,JSON.stringify({title:'وِرد 🤍',body:CROWN[(idx+Math.floor(Date.parse(day)/86400000))%CROWN.length],url:'/'}),{TTL:600,urgency:'high'});last.iv=key;changed=true;sent++;}
+     catch(e){if(e.statusCode===404||e.statusCode===410){await db.drop(r.endpoint);removed++;return;}}
+    }
+   }
+  }
   if(changed)await db.setSent(r.endpoint,last);
  }));
  res.status(200).json({ok:true,subs:rows.length,sent,removed});
